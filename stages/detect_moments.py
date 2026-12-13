@@ -77,7 +77,9 @@ def _merge(cands: list[Candidate], min_gap: float) -> list[Candidate]:
         last = out[-1]
         if c.start_sec - last.end_sec < min_gap:
             last.end_sec = max(last.end_sec, c.end_sec)
-            last.score = max(last.score, c.score)
+            if c.score > last.score or (c.score == last.score and c.peak_sec < last.peak_sec):
+                last.score = c.score
+                last.peak_sec = c.peak_sec
             last.reasons = list(set(last.reasons + c.reasons))
         else:
             out.append(c)
